@@ -23,7 +23,7 @@ https://www.bilibili.com/video/BV1H79cBuEia/?utm_source=chatgpt.com&vd_source=ba
 操作系统 | WSL2 + Ubuntu
 Python | 遵循AppWorld官方版本要求，建议Python 3.11
 环境管理 | Conda或venv
-大语言模型 | 教师统一指定
+大语言模型 | Deepseek-flash API
 Agent开发语言 | Python
 工具调用协议 | MCP
 Benchmark | AppWorld
