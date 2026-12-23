@@ -8,8 +8,8 @@ https://www.bilibili.com/video/BV1H79cBuEia/?utm_source=chatgpt.com&vd_source=ba
 <!--StartFragment--><h1>课程综合实践：Multi-Agent System Design Challenge</h1>
 <p><strong>基于 Python、MCP 和 AppWorld 的多智能体系统设计与评估</strong></p>
 <ul>
-<li>作业形式：个人独立完成</li>
-<li>作业周期：一周（7天）</li>
+<li>作业形式：1-2人组队完成</li>
+<li>作业周期：3周（21天）</li>
 <li>作业总分：100分</li>
 </ul>
 <h2>一、作业目标</h2>
