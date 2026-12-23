@@ -1,67 +1,123 @@
-视频学习内容：
+# 实践周作业｜多智能体系统设计与评估
 
-https://www.bilibili.com/video/BV1H79cBuEia/?utm_source=chatgpt.com&vd_source=ba506b40f0d2b0a17b3e6d4604b73ee3
+**Multi-Agent System Design Challenge**
 
+1–2 人一组 · 3 周（21 天）· 满分 100 分
 
-<html>
-<body>
-<!--StartFragment--><h1>课程综合实践：Multi-Agent System Design Challenge</h1>
-<p><strong>基于 Python、MCP 和 AppWorld 的多智能体系统设计与评估</strong></p>
-<ul>
-<li>作业形式：1-2人组队完成</li>
-<li>作业周期：3周（21天）</li>
-<li>作业总分：100分</li>
-</ul>
-<h2>一、作业目标</h2>
-<p>综合运用吴恩达《Agentic AI》课程中学习的 Reflection、Tool Use、Planning 和 Multi-Agent Collaboration 等设计模式，使用原生 Python 自主设计并实现一个完整的多智能体框架。</p>
-<p>该框架能够接收自然语言任务，自主进行任务规划、智能体协作、工具调用和结果验证，通过 MCP 与 AppWorld 环境交互，并在统一的30个任务上开展实验，评估系统设计的有效性与执行效率。</p>
-<h2>二、开发环境</h2>
-<p>所有学生必须在 Windows Subsystem for Linux（WSL2）环境中完成系统开发、部署及测试。</p>
+每位同学独立提交 **1 份实验报告** 和 **1 套多智能体框架及各 Agent 的功能设计**。具体要求见第四节。
 
-项目 | 要求
--- | --
-操作系统 | WSL2 + Ubuntu
-Python | 遵循AppWorld官方版本要求，建议Python 3.11
-环境管理 | Conda或venv
-大语言模型 | Deepseek-flash API
-Agent开发语言 | Python
-工具调用协议 | MCP
-Benchmark | AppWorld
-评估器 | AppWorld Official Evaluator
+## 一、实践目标
 
+使用原生 Python 设计并实现一个多智能体系统。系统接收自然语言任务后，自主拆解目标、分配工作，通过 MCP 调用 AppWorld 工具，并根据执行结果检查和修正计划。
 
-<p>此外，需要分别绘制不同难度下的任务成功率、Token消耗和执行延迟对比图。</p>
-<h2>十、实验分析</h2>
-<p>结合系统设计、实验结果和开发集执行轨迹，回答以下问题：</p>
-<ol>
-<li>为什么采用当前的多智能体角色分工与协作架构？</li>
-<li>相比Single-Agent，Multi-Agent是否提升了任务成功率？</li>
-<li>不同难度下，Multi-Agent的表现是否存在明显差异？</li>
-<li>多智能体协作是否增加了Token、延迟及通信开销？</li>
-<li>系统设计的主要优势、局限及潜在优化方向是什么？</li>
-</ol>
-<p>不要求Multi-Agent必须优于Single-Agent，但需要通过合理的实验解释产生相应结果的原因。</p>
-<h2>十一、提交材料</h2>
-<p>每位学生独立提交：</p>
-<ul>
-<li>完整Python源代码；</li>
-<li>README及环境安装、运行说明；</li>
-<li>Multi-Agent系统架构图；</li>
-<li>60次任务执行对应的原始统计结果；</li>
-<li>开发集代表性任务执行轨迹；</li>
-<li>3～5页项目报告。</li>
-</ul>
-<p>项目应支持命令行运行，并能够复现实验结果。</p>
-<p>不得在源代码、报告及日志中公开真实API Key，不得公开AppWorld受保护的任务数据、参考解法和评估代码。</p>
-<h2>十二、参考资料</h2>
-<ol>
-<li>Andrew Ng, Agentic AI：<a href="https://www.deeplearning.ai/courses/agentic-ai">https://www.deeplearning.ai/courses/agentic-ai</a></li>
-<li>AppWorld：<a href="https://github.com/StonyBrookNLP/appworld">https://github.com/StonyBrookNLP/appworld</a></li>
-<li>AppWorld API Explorer：<a href="https://appworld.dev/appworld/api-explorer">https://appworld.dev/appworld/api-explorer</a></li>
-<li>Model Context Protocol：<a href="https://modelcontextprotocol.io/">https://modelcontextprotocol.io/</a></li>
-<li>MCP Python SDK：<a href="https://github.com/modelcontextprotocol/python-sdk">https://github.com/modelcontextprotocol/python-sdk</a></li>
-</ol>
-<p><strong>作业最终目标：自主设计一个完整的多智能体系统，并通过统一、客观、可复现的实验，验证系统设计的合理性与有效性。</strong></p>
-<!-- notionvc: 7f59dfd1-ea04-4c29-b0cd-db480480187f --><!--EndFragment-->
-</body>
-</html>
+比较单智能体与多智能体在不同难度下的表现，判断分工协作能否提高任务成功率，并量化它对 Token 消耗和执行延迟的影响。
+
+**视频学习内容**　[吴恩达《Agentic AI》学习视频（哔哩哔哩）](https://www.bilibili.com/video/BV1H79cBuEia/)
+
+重点学习规划（Planning）、工具使用（Tool Use）、反思（Reflection）和多智能体协作（Multi-Agent Collaboration），并说明这些设计模式如何体现在自己的系统中。
+
+## 二、开发环境
+
+| 项目 | 要求 |
+| --- | --- |
+| 操作系统 | 在 WSL2 + Ubuntu 中完成开发、部署和测试 |
+| 编程语言 | 使用原生 Python 实现智能体与协作逻辑，建议使用 Python 3.11 |
+| 环境管理 | Conda 或 venv |
+| 大语言模型 | DeepSeek Flash API（`deepseek-flash`） |
+| 工具调用协议 | Model Context Protocol（MCP） |
+| 测试环境与评估器 | AppWorld 与官方评估器（AppWorld Official Evaluator） |
+
+## 三、实验方案
+
+### 对照实验
+
+全班使用 AppWorld `test_normal` 测试集中相同的 **30 个任务**，覆盖 Level 1、Level 2、Level 3。评测结束后，按官方难度标签分组，报告各级实际任务数。
+
+| 实验组 | 运行方式 | 执行次数 |
+| --- | --- | ---: |
+| Single-Agent（单智能体基线） | 由同一个 Agent 完成规划、工具调用与结果检查 | 30 |
+| Multi-Agent（多智能体系统） | 由自行设计的多个 Agent 分工协作，完成相同任务 | 30 |
+| 合计 | 每个任务分别用两套系统各运行一次 | 60 |
+
+两组使用相同的模型及参数、可用工具、步数上限和超时设置。每次运行前重置任务环境，确保两套系统从相同的初始状态出发。
+
+### 数据集使用
+
+- **开发集 `dev`** 用于调试、调整提示词和分析失败原因。保留有代表性的执行轨迹，供报告引用。
+- **测试集 `test_normal`** 用于配置确定后的正式评测。仅按难度和总体汇总成绩，难度标签不传给 Agent。遵守 [AppWorld 官方评测规则](https://github.com/StonyBrookNLP/appworld#no_entry_sign-agent-development-restrictions)，不查看测试题目或逐题评测报告，不据此分析个案或调参。
+
+## 四、最终提交
+
+### 1. 实验报告（3–5 页）
+
+#### 实验设置与指标
+
+简述两套系统的区别，记录模型版本、关键参数、步数上限和超时时间。按以下口径统计两组结果。
+
+| 指标 | 统计方法 |
+| --- | --- |
+| 任务成功率（TGC） | 通过官方评估器全部检查的任务数 ÷ 该组任务总数 × 100%。超时或中断的任务仍计入分母。 |
+| Token 消耗 | 按模型 API 返回的用量，累加所有 Agent 每次调用的输入和输出 Token，包括重试。报告总量和每个任务的平均用量。 |
+| 端到端延迟（Latency） | 从系统接收任务到提交结果、超时或终止的实际经过时间，包含模型调用、智能体通信、工具调用和重试，不含环境初始化及官方评分。按任务取平均，单位为秒。 |
+
+#### 结果汇总
+
+将实测数据填入下表。计算平均消耗和平均延迟时，成功与失败的任务都要计入。每套系统的总体指标按该系统的全部 30 个任务计算。
+
+| 难度 | 系统 | 成功数 / 任务数 | 成功率（%） | 总 Token | 平均 Token / 任务 | 平均延迟（秒） |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| Level 1 | Single-Agent | — / — | — | — | — | — |
+| Level 1 | Multi-Agent | — / — | — | — | — | — |
+| Level 2 | Single-Agent | — / — | — | — | — | — |
+| Level 2 | Multi-Agent | — / — | — | — | — | — |
+| Level 3 | Single-Agent | — / — | — | — | — | — |
+| Level 3 | Multi-Agent | — / — | — | — | — | — |
+| 总体 | Single-Agent | — / 30 | — | — | — | — |
+| 总体 | Multi-Agent | — / 30 | — | — | — | — |
+
+以难度等级为横轴，分别绘制 **任务成功率、平均 Token 消耗、平均延迟** 3 张对比图。每张图同时展示两套系统的结果，标明图例和单位。
+
+#### 结果讨论与失败分析
+
+- **协作效果**　各难度下，多智能体的成功率比单智能体高或低多少个百分点？哪一级的差异最大？
+- **执行开销**　对比两组的平均 Token 消耗与延迟，结合开发集轨迹，说明消息传递、重复调用或结果复核带来了哪些开销。
+- **失败分析**　选取 `dev` 中有代表性的失败案例，说明任务目标、首次出错的步骤、判断依据、后续影响和改进办法。说明如何在开发集上验证改进是否有效。
+
+> **失败分析示例（假设情形）**　工具返回了下一页标记，执行 Agent 却只汇总了第一页的数据，导致总数偏小。验证 Agent 只检查了请求是否成功，漏掉了分页检查。可将“没有下一页”加入完成条件，再用开发集中的单页和多页任务分别验证，检查是否还有漏项或重复计数。
+
+**不要求多智能体系统优于单智能体基线。** 结论应有实验数据支撑，并说明当前设计的优势、局限与改进方向。
+
+将 60 次执行的原始用量和耗时记录、脱敏后的开发集代表性轨迹作为报告附件。测试记录使用匿名运行编号，评测成绩只展示汇总结果。
+
+### 2. 多智能体框架及各 Agent 的功能设计
+
+#### 系统架构图与协作流程
+
+绘制实际实现的架构图，标出各 Agent、共享状态、MCP 接口与 AppWorld 之间的关系。用箭头标明任务分配、工具调用、结果返回和反馈修正的方向。
+
+结合一条开发集执行轨迹，解释为什么这样划分角色，谁决定下一步操作，Agent 之间如何传递和更新信息，以及验证失败时如何选择重试、重新规划或终止任务。
+
+#### 各 Agent 的功能设计
+
+按实际实现为每个 Agent 填写一行。下表仅示范如何描述分工，角色名称、数量和协作方式可自行设计。
+
+| Agent | 主要职责 | 输入 | 输出及接收方 | 可用工具或状态 | 异常处理 |
+| --- | --- | --- | --- | --- | --- |
+| 规划 Agent | 拆解目标，确定步骤和完成条件 | 用户任务、验证反馈 | 向执行 Agent 发送子任务和完成条件 | 任务计划、进度记录 | 发现依赖缺失时补充前置步骤 |
+| 执行 Agent | 选择工具并执行子任务 | 当前步骤、已有结果 | 向验证 Agent 返回操作结果和证据 | 通过 MCP 调用 AppWorld 工具 | 调用失败时记录错误，必要时请求重新规划 |
+| 验证 Agent | 逐项核对完成条件 | 任务目标、执行结果 | 返回通过结论，或向规划 Agent 反馈未完成项 | 执行记录、工具返回值 | 证据不足时要求补查，达到上限时终止 |
+
+#### 框架实现与运行说明
+
+随框架一并提交完整 Python 源代码和 README。写明环境安装、API Key 配置方式、MCP 连接步骤，以及从命令行运行两套系统和复现实验统计的命令。
+
+> **提交前检查**　不得在代码、报告或日志中包含真实 API Key。不得公开 AppWorld 受保护的任务数据、参考解法或评估代码。
+
+## 五、参考资料
+
+- [Andrew Ng · Agentic AI 课程](https://www.deeplearning.ai/courses/agentic-ai/)
+- [AppWorld 官方仓库与安装说明](https://github.com/StonyBrookNLP/appworld)
+- [AppWorld API Explorer](https://appworld.dev/appworld/api-explorer)
+- [Model Context Protocol 官方文档](https://modelcontextprotocol.io/)
+- [MCP Python SDK](https://github.com/modelcontextprotocol/python-sdk)
+- [DeepSeek API 调用说明](https://api-docs.deepseek.com/zh-cn/quick_start/your_first_api_call/)
